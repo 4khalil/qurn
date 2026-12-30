@@ -1,0 +1,5 @@
+# Copy to keystore.properties locally. Never commit the real file.
+storeFile=/absolute/private/path/qurn-upload.jks
+storePassword=PUT_YOUR_KEYSTORE_PASSWORD_HERE
+keyAlias=qurn-upload
+keyPassword=PUT_YOUR_KEY_PASSWORD_HERE
