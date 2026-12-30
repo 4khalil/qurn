@@ -10,7 +10,7 @@ on:
       - '.github/workflows/android-release.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   release:
@@ -76,6 +76,19 @@ jobs:
             android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.0"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Qurn $TAG" --notes "إصدار Android موقّع (com.dzforma.quran) — minSdk 24 / targetSdk 36 — مع إصلاح النوتش (Display Cutout)."
+          fi
+          gh release upload "$TAG" \
+            android/app/build/outputs/apk/release/*.apk \
+            android/app/build/outputs/bundle/release/*.aab \
+            --clobber
 
       - name: Remove signing material
         if: always()
