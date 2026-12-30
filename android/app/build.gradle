@@ -7,11 +7,11 @@ plugins {
  if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
 
 android {
-    namespace 'com.qurn.portal'
+    namespace 'com.dzforma.quran'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.qurn.portal'
+        applicationId 'com.dzforma.quran'
         minSdk 23
         targetSdk 35
         versionCode 1

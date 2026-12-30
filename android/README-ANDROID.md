@@ -3,7 +3,7 @@
 This is a native Android WebView shell around the supplied compiled Quran Portal website.
 It includes an anchored adaptive AdMob banner, Android location permission handling, local asset loading, and WebView back navigation.
 
-- Application ID: `com.qurn.portal`
+- Application ID: `com.dzforma.quran`
 - AdMob App ID: `ca-app-pub-0723586826159605~2001001744`
 - AdMob banner unit: `ca-app-pub-0723586826159605/8168980965`
 - compile/target SDK: 35; min SDK: 23; Java: 17
