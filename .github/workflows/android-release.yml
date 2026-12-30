@@ -23,7 +23,7 @@ jobs:
           if [ ! -d android ] && [ -f qurn-android-source.zip ]; then
             mkdir -p /tmp/qurn-source
             unzip -q qurn-android-source.zip -d /tmp/qurn-source
-            cp -a /tmp/qurn-source/qurn_android/. .
+            cp -a /tmp/qurn-source/qurn_android/android .
           fi
           test -f android/app/build.gradle
           test -f android/app/src/main/AndroidManifest.xml
