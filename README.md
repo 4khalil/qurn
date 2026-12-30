@@ -1,26 +1,23 @@
 # بوابة القرآن الكريم — Qurn
 
-مستودع مشروع بوابة القرآن الكريم. يتضمن إصدار Android غلاف WebView للموقع، وإعدادات AdMob وGPS وتوقيع إصدار Google Play.
+مستودع مشروع بوابة القرآن الكريم وإعداد بناء Android.
 
 ## إعدادات Android
 - Application ID: `com.qurn.portal`
 - AdMob App ID: `ca-app-pub-0723586826159605~2001001744`
 - AdMob Banner Unit ID: `ca-app-pub-0723586826159605/8168980965`
-- Compile / Target SDK: 35
-- Java: 17
-- Gradle: 8.9
+- SDK: 35 — Java 17 — Gradle 8.9
 
-## ملاحظات أمان
-لا ترفع ملف keystore أو كلمات مروره أو ملفات `.env` أو APK/AAB إلى المستودع. احتفظ بنسخة احتياطية آمنة من مفتاح الرفع؛ فقدان المفتاح قد يعقّد تحديث التطبيق المنشور.
+## رفع ملفات المشروع
+ارفع ملف `qurn-android-source.zip` إلى جذر المستودع من زر **Add file → Upload files**. سيقوم GitHub Actions بفك مجلد Android وبناء التطبيق. ملف المصدر لا يحتوي على APK أو AAB أو Keystore.
 
-## بناء APK وAAB
-أضف أسرار Actions التالية في Settings → Secrets and variables → Actions:
+## إعداد توقيع Google Play
+استخرج ملف `qurn-keystore-private.zip` على جهازك واحتفظ به في مكان آمن. لا ترفع هذا الملف أو ملف `.jks` أو بياناته إلى المستودع ولا ترسل كلمات المرور في المحادثات.
+
+في Settings → Secrets and variables → Actions أضف:
 - `QURN_KEYSTORE_BASE64`: محتوى ملف keystore بعد تحويله إلى Base64.
-- `QURN_STORE_PASSWORD`: كلمة مرور مخزن المفاتيح.
-- `QURN_KEY_PASSWORD`: كلمة مرور المفتاح.
+- `QURN_STORE_PASSWORD`: كلمة مرور keystore من ملف بيانات الاعتماد الخاص.
+- `QURN_KEY_PASSWORD`: كلمة مرور المفتاح من ملف بيانات الاعتماد الخاص.
 - `QURN_KEY_ALIAS`: `qurn-upload`.
 
-بعد إضافة مجلد `android/` وملفات التطبيق إلى المستودع، افتح Actions وشغّل **Build Qurn Android release**. سيظهر ملفا APK وAAB ضمن Artifacts عند نجاح البناء.
-
-## حالة الرفع
-هذا المستودع يحتوي حاليًا على إعدادات البناء الأولية فقط. يجب رفع ملفات المشروع الفعلية (خصوصًا `android/` وملفات واجهة الموقع `www/`) قبل تشغيل سير البناء.
+بعد إضافة ملف المصدر وتشغيل workflow **Build Qurn Android release** من تبويب Actions، ستجد APK وAAB في Artifacts إذا نجح البناء. لا تنشر AAB قبل اختباره والتحقق من إعدادات سياسة Google Play وAdMob.
